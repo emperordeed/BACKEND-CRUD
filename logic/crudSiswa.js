@@ -8,6 +8,7 @@ const pool = require('../config/database');
 
 // CREATE - Menambah data siswa baru
 async function tambahSiswa(siswa) {
+  let connection;
   try {
     // Validasi input
     if (!siswa.kode_siswa || !siswa.nama_siswa || !siswa.alamat_siswa || !siswa.tgl_lahir || !siswa.jurusan) {
@@ -15,7 +16,7 @@ async function tambahSiswa(siswa) {
       return false;
     }
 
-    const connection = await pool.getConnection();
+    connection = await pool.getConnection();
     
     // Cek apakah kode siswa sudah ada
     const [existingRows] = await connection.query(
@@ -40,15 +41,19 @@ async function tambahSiswa(siswa) {
     return true;
 
   } catch (error) {
-    console.error('❌ Error:', error.message);
+    console.error('❌ Error di tambahSiswa:', error.message);
+    if (connection) {
+      connection.release();
+    }
     return false;
   }
 }
 
 // READ - Membaca semua data siswa
 async function bacaSemua() {
+  let connection;
   try {
-    const connection = await pool.getConnection();
+    connection = await pool.getConnection();
     const [rows] = await connection.query('SELECT * FROM siswa ORDER BY kode_siswa');
     connection.release();
     
@@ -59,15 +64,19 @@ async function bacaSemua() {
     return rows;
 
   } catch (error) {
-    console.error('❌ Error:', error.message);
+    console.error('❌ Error di bacaSemua:', error.message);
+    if (connection) {
+      connection.release();
+    }
     return [];
   }
 }
 
 // READ - Mencari data siswa berdasarkan kode
 async function cariSiswa(kodeSiswa) {
+  let connection;
   try {
-    const connection = await pool.getConnection();
+    connection = await pool.getConnection();
     const [rows] = await connection.query(
       'SELECT * FROM siswa WHERE kode_siswa = ?',
       [kodeSiswa]
@@ -82,15 +91,19 @@ async function cariSiswa(kodeSiswa) {
     return rows[0];
 
   } catch (error) {
-    console.error('❌ Error:', error.message);
+    console.error('❌ Error di cariSiswa:', error.message);
+    if (connection) {
+      connection.release();
+    }
     return null;
   }
 }
 
 // UPDATE - Mengubah data siswa
 async function updateSiswa(kodeSiswa, dataBaru) {
+  let connection;
   try {
-    const connection = await pool.getConnection();
+    connection = await pool.getConnection();
 
     // Cek apakah data ada
     const [existingRows] = await connection.query(
@@ -106,6 +119,13 @@ async function updateSiswa(kodeSiswa, dataBaru) {
 
     // Update data
     const fields = Object.keys(dataBaru).filter(key => key !== 'kode_siswa');
+    
+    if (fields.length === 0) {
+      console.log('❌ Error: Tidak ada field yang diupdate!');
+      connection.release();
+      return false;
+    }
+
     const values = fields.map(field => dataBaru[field]);
     values.push(kodeSiswa);
 
@@ -117,15 +137,19 @@ async function updateSiswa(kodeSiswa, dataBaru) {
     return true;
 
   } catch (error) {
-    console.error('❌ Error:', error.message);
+    console.error('❌ Error di updateSiswa:', error.message);
+    if (connection) {
+      connection.release();
+    }
     return false;
   }
 }
 
 // DELETE - Menghapus data siswa
 async function hapusSiswa(kodeSiswa) {
+  let connection;
   try {
-    const connection = await pool.getConnection();
+    connection = await pool.getConnection();
 
     // Cek apakah data ada
     const [existingRows] = await connection.query(
@@ -147,7 +171,10 @@ async function hapusSiswa(kodeSiswa) {
     return true;
 
   } catch (error) {
-    console.error('❌ Error:', error.message);
+    console.error('❌ Error di hapusSiswa:', error.message);
+    if (connection) {
+      connection.release();
+    }
     return false;
   }
 }
