@@ -1,0 +1,21 @@
+{
+  "name": "biodata-siswa-crud",
+  "version": "2.0.0",
+  "description": "Aplikasi CRUD Biodata Siswa dengan Node.js",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [
+    "crud",
+    "biodata",
+    "siswa"
+  ],
+  "author": "Pandu Diaz Nugraha",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "mysql2": "^3.15.3",
+    "prompt-sync": "^4.2.0"
+  }
+}

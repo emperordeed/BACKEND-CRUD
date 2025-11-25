@@ -1,0 +1,16 @@
+[
+  {
+    "kode_siswa": "001",
+    "nama_siswa": "Ady",
+    "alamat_siswa": "Sorong",
+    "tgl_lahir": "2000-01-15",
+    "jurusan": "Teknik Informatika (Diperbaharui)"
+  },
+  {
+    "kode_siswa": "002",
+    "nama_siswa": "Budi Santoso",
+    "alamat_siswa": "Jakarta",
+    "tgl_lahir": "1999-05-20",
+    "jurusan": "Teknik Komputer"
+  }
+]
